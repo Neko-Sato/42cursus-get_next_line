@@ -6,11 +6,23 @@
 /*   By: hshimizu <hshimizu@42tokyo.student.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 18:16:33 by hshimizu          #+#    #+#             */
-/*   Updated: 2025/09/07 17:10:42 by hshimizu         ###   ########.fr       */
+/*   Updated: 2025/09/08 03:27:11 by hshimizu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
+
+void	*ft_memchr(const void *s, int c, size_t n)
+{
+	const unsigned char	*us;
+
+	us = s;
+	while (n && *us != (unsigned char)c)
+		(void)(us++, n--);
+	if (!n)
+		return (NULL);
+	return ((void *)us);
+}
 
 static inline ssize_t	_finally(t_vector *res, t_vector *save, char *find)
 {
@@ -53,31 +65,34 @@ ssize_t	ft_gnl(int fd, t_vector *res, t_vector *save)
 	return (_finally(res, save, find));
 }
 
+static inline char	*_get_next_line_internal(int fd, t_vector *save)
+{
+	char		*res;
+	ssize_t		size;
+	t_vector	tmp;
+
+	ft_memcpy(&tmp, &(t_vector){0}, sizeof(t_vector));
+	size = ft_gnl(fd, &tmp, save);
+	if (size <= 0)
+		return (free(tmp.data), NULL);
+	res = malloc(tmp.size + 1);
+	if (!res)
+		return (free(tmp.data), NULL);
+	ft_memcpy(res, tmp.data, tmp.size);
+	res[tmp.size] = '\0';
+	return (free(tmp.data), res);
+}
+
 char	*get_next_line(int fd)
 {
-	static t_vector	save;
-	ssize_t			size;
-	t_vector		tmp;
+	static t_vector	save = {0};
 	char			*res;
 
-	tmp = (t_vector){0};
-	res = NULL;
-	while (1)
-	{
-		size = ft_gnl(fd, &tmp, &save);
-		if (size <= 0)
-			break ;
-		res = malloc(tmp.size + 1);
-		if (!res)
-			break ;
-		ft_memcpy(res, tmp.data, tmp.size);
-		res[tmp.size] = '\0';
-		break ;
-	}
+	res = _get_next_line_internal(fd, &save);
 	if (!save.size)
 	{
 		free(save.data);
 		ft_memcpy(&save, &(t_vector){0}, sizeof(t_vector));
 	}
-	return (free(tmp.data), res);
+	return (res);
 }

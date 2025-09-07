@@ -6,23 +6,11 @@
 /*   By: hshimizu <hshimizu@42tokyo.student.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 18:13:03 by hshimizu          #+#    #+#             */
-/*   Updated: 2025/09/07 17:11:54 by hshimizu         ###   ########.fr       */
+/*   Updated: 2025/09/08 03:26:23 by hshimizu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
-
-void	*ft_memchr(const void *s, int c, size_t n)
-{
-	const unsigned char	*us;
-
-	us = s;
-	while (n && *us != (unsigned char)c)
-		(void)(us++, n--);
-	if (!n)
-		return (NULL);
-	return ((void *)us);
-}
 
 void	*ft_memcpy(void *dst, const void *src, size_t n)
 {
