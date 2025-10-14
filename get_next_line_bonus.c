@@ -6,7 +6,7 @@
 /*   By: hshimizu <hshimizu@42tokyo.student.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 18:16:33 by hshimizu          #+#    #+#             */
-/*   Updated: 2025/09/08 03:26:49 by hshimizu         ###   ########.fr       */
+/*   Updated: 2025/10/14 21:46:29 by hshimizu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,10 +46,10 @@ ssize_t	ft_gnl(int fd, t_vector *res, t_vector *save)
 	void	*find;
 
 	start = 0;
+	size = save->size;
 	while (1)
 	{
-		find = ft_memchr(&((char *)save->data)[start], '\n', save->size
-				- start);
+		find = ft_memchr(&((char *)save->data)[start], '\n', size);
 		if (find)
 			break ;
 		start = save->size;
